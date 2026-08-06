@@ -135,6 +135,12 @@ void game_rules() {
       player_snake.part[0].y == 0 || player_snake.part[0].y == rows-1  ) {
         is_game_over = 1;
   }
+  for (i = 0; i < player_snake.length; i++) {
+    if (player_snake.part[0].x == player_snake.part[i].x &&
+        player_snake.part[0].y == player_snake.part[i].y) {
+          is_game_over = 1;
+    }
+  }
 }
 
 int main(void) {
