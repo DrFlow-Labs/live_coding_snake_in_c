@@ -131,6 +131,10 @@ void game_rules() {
       }
     }
   }
+  if (player_snake.part[0].x == 0 || player_snake.part[0].x == cols-1  ||
+      player_snake.part[0].y == 0 || player_snake.part[0].y == rows-1  ) {
+        is_game_over = 1;
+  }
 }
 
 int main(void) {
@@ -148,7 +152,11 @@ int main(void) {
     printf("%d %d\n", player_snake.part[0].x, player_snake.part[0].y );
     printf("%d %d\n", player_snake.part[1].x, player_snake.part[1].y );
     printf("%d %d\n", player_snake.part[2].x, player_snake.part[2].y );
-    read_keyboard();
+    if (!is_game_over) {
+      read_keyboard();
+    }
   }
+  printf("Game Over, Final score: %d\n", player_snake.length);
+  while (1) {_getch();}
   return 0;
 }
