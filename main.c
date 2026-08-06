@@ -27,7 +27,7 @@ void fill_board() {
 void clear_screen() { system("cls"); }
 void print_board() {
   int x, y;
-  clear_screen();
+
   for (y = 0; y < rows; y++) {
     for (x = 0; x < cols; x++) {
       putchar(board[y * cols + x]);
@@ -107,22 +107,44 @@ void setup_food() {
   }
 }
 
-int main(void) {
-  srand(time(NULL));
-  player_snake.length = 3;
+void setup_snake() {
+  player_snake.length = 1;
+  player_snake.part[0].x = rand() % (cols - 2) + 1 ;
+  player_snake.part[0].y = rand() % (cols - 2) + 1 ;
+  /*
   player_snake.part[0].x = 5;
   player_snake.part[0].y = 5;
   player_snake.part[1].x = 5;
   player_snake.part[1].y = 6;
   player_snake.part[2].x = 5;
   player_snake.part[2].y = 7;
+  */
+}
+
+void game_rules() {
+  int i;
+  for (i = 0; i < foods; i++) {
+    if (!food[i].consumed) {
+      if (food[i].x == player_snake.part[0].x && food[i].y == player_snake.part[0].y) {
+        food[i].consumed = 1;
+        player_snake.length++;
+      }
+    }
+  }
+}
+
+int main(void) {
+  srand(time(NULL));
+  setup_snake();
   setup_food();
   while (!is_game_over) {
     fill_board();
     draw_food();
     draw_snake();
+    game_rules();
+    clear_screen();
+    printf("Snake Game, Score: %d\n", player_snake.length );
     print_board();
-    printf("length: %d\n", player_snake.length );
     printf("%d %d\n", player_snake.part[0].x, player_snake.part[0].y );
     printf("%d %d\n", player_snake.part[1].x, player_snake.part[1].y );
     printf("%d %d\n", player_snake.part[2].x, player_snake.part[2].y );
