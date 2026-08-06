@@ -1,11 +1,12 @@
 #include <conio.h>
-
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 
 #define cols 20
 #define rows 20
 #define SNAKE_MAX_LENGTH 256
+#define foods 10
 
 char board[rows * cols];
 int is_game_over = 0;
@@ -34,14 +35,24 @@ void print_board() {
     putchar('\n');
   }
 }
-struct snake_part {
+struct Snake_part {
   int x, y;
 };
-struct snake {
+
+struct Snake {
   int length;
-  struct snake_part part[SNAKE_MAX_LENGTH];
+  struct Snake_part part[SNAKE_MAX_LENGTH];
 };
-struct snake player_snake;
+
+struct Snake player_snake;
+
+struct Food {
+  int x, y;
+  int consumed;
+};
+
+struct Food food[foods];
+
 void draw_snake() {
   //board[snake_y * cols + snake_x] = '@';
   int i;
@@ -59,6 +70,7 @@ void move_snake(int deltaX, int deltaY) {
   player_snake.part[0].x += deltaX;
   player_snake.part[0].y += deltaY;
 }
+
 void read_keyboard() {
   int ch = _getch();
   switch (ch) {
@@ -77,7 +89,26 @@ void read_keyboard() {
   }
 }
 
+void draw_food() {
+  int i;
+  for (i = 0; i < foods; i++) {
+    if (!food[i].consumed) {
+      board[food[i].y * cols + food[i].x] = '+';
+    }
+  }
+}
+
+void setup_food() {
+  int i;
+  for (i = 0; i < foods; i++) {
+    food[i].x = rand() % (cols - 2) + 1;
+    food[i].y = rand() % (rows - 2) + 1;
+    food[i].consumed = 0;
+  }
+}
+
 int main(void) {
+  srand(time(NULL));
   player_snake.length = 3;
   player_snake.part[0].x = 5;
   player_snake.part[0].y = 5;
@@ -85,9 +116,10 @@ int main(void) {
   player_snake.part[1].y = 6;
   player_snake.part[2].x = 5;
   player_snake.part[2].y = 7;
-
+  setup_food();
   while (!is_game_over) {
     fill_board();
+    draw_food();
     draw_snake();
     print_board();
     printf("length: %d\n", player_snake.length );
