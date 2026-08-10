@@ -26,15 +26,17 @@ void fill_board() {
     }
   }
 }
-void clear_screen() { system("cls"); }
+void clear_screen() { refresh(); }// system("cls"); }
 void print_board() {
   int x, y;
 
   for (y = 0; y < rows; y++) {
     for (x = 0; x < cols; x++) {
-      putchar(board[y * cols + x]);
+      //putchar(board[y * cols + x]);
+      printw("%c",board[y * cols + x]);
     }
-    putchar('\n');
+    //putchar('\n');
+    printw("\n");
   }
 }
 struct Snake_part {
@@ -66,6 +68,7 @@ void draw_snake() {
 
 void move_snake(int deltaX, int deltaY) {
   int i;
+
   for (i= player_snake.length - 1; i > 0; i--) {
     player_snake.part[i] = player_snake.part[i - 1];
   }
@@ -74,21 +77,24 @@ void move_snake(int deltaX, int deltaY) {
 }
 
 void read_keyboard() {
+
   int ch = _getch();
+  static int deltaX = 0, deltaY =0;
   switch (ch) {
   case 'w':
-    move_snake(0, -1);
+      deltaX = 0; deltaY = -1;
     break;
   case 's':
-    move_snake(0, 1);
+      deltaX = 0; deltaY = 1;
     break;
   case 'a':
-    move_snake(-1, 0);
+      deltaX = -1; deltaY = 0;
     break;
   case 'd':
-    move_snake(1, 0);
+      deltaX = 1; deltaY = 0;
     break;
   }
+  move_snake(deltaX, deltaY);
 }
 
 void draw_food() {
@@ -147,15 +153,20 @@ void game_rules() {
 
 int main(void) {
   srand(time(NULL));
+  initscr();
+  noecho();
+  timeout(100);
   setup_snake();
   setup_food();
   while (!is_game_over) {
+    move(0,0);
     fill_board();
     draw_food();
     draw_snake();
     game_rules();
     clear_screen();
-    printf("Snake Game, Score: %d\n", player_snake.length );
+    move(cols, 0);
+    printw("Snake Game, Score: %d\n", player_snake.length );
     print_board();
     printf("%d %d\n", player_snake.part[0].x, player_snake.part[0].y );
     printf("%d %d\n", player_snake.part[1].x, player_snake.part[1].y );
@@ -164,7 +175,10 @@ int main(void) {
       read_keyboard();
     }
   }
-  printf("Game Over, Final score: %d\n", player_snake.length);
+  move(cols, 0);
+  printw("Game Over, Final score: %d\n", player_snake.length);
+
   while (1) {_getch();}
+  endwin();
   return 0;
 }
