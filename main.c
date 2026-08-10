@@ -78,7 +78,7 @@ void move_snake(int deltaX, int deltaY) {
 
 void read_keyboard() {
 
-  int ch = _getch();
+  int ch = getch();
   static int deltaX = 0, deltaY =0;
   switch (ch) {
   case 'w':
@@ -178,7 +178,7 @@ int main(void) {
   move(cols, 0);
   printw("Game Over, Final score: %d\n", player_snake.length);
 
-  while (1) {_getch();}
+  while (1) {getch();}
   endwin();
   return 0;
 }
